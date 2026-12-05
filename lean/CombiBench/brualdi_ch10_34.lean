@@ -16,4 +16,4 @@ structure SteinerTripleSystem (t k n I : ℕ) where
 Let $t$ be a positive integer. Prove that, if there exists a Steiner triple system of index 1 having $v$ varieties, then there exists a Steiner triple system having $v^{t}$ varieties.
 -/
 theorem brualdi_ch10_34 (t v : ℕ) (ht : t > 0) : Nonempty (SteinerTripleSystemOfIndOne 2 3 v) →
-    ∃ I, Nonempty (SteinerTripleSystem 2 3 (v ^ t) I) := by sorry
+    Nonempty (SteinerTripleSystemOfIndOne 2 3 (v ^ t)) := by sorry
