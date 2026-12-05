@@ -8,7 +8,7 @@ structure IsTournament {V : Type u} (G : Digraph V) : Prop where
 
 -- a walk is a sequence of edges such that the end of the `i`-th edge is the start of the `i+1`-th edge
 inductive Digraph.Walk {V : Type u} (G : Digraph V) : V → V → Type u
-  | nil {u : V} (h : G.Adj u u) : Digraph.Walk G u u
+  | nil {u : V} : Digraph.Walk G u u
   | cons {u v w : V} (h : G.Adj u v) (p : Digraph.Walk G v w) : Digraph.Walk G u w
   deriving DecidableEq
 
@@ -20,7 +20,7 @@ structure Digraph.StronglyConnected {V : Type u} (G : Digraph V) : Prop where
 
 -- the support of a walk is the list of vertices that the walk traverses in order.
 def Digraph.Walk.support {V : Type u} {G : Digraph V} {u v : V} : Digraph.Walk G u v → List V
-  | .nil h => [u]
+  | .nil => [u]
   | .cons _ p => u :: p.support
 
 -- a walk is a path if it does not visit the same vertex twice, hence a Hamilton cycle is a path
@@ -30,12 +30,12 @@ def Digraph.Walk.IsPath {V : Type u} {G : Digraph V} {u v : V} (p : Digraph.Walk
 
 structure Digraph.Walk.IsHamiltonianCycle
     {V : Type u} {G : Digraph V} {u : V} (p : Digraph.Walk G u u) : Prop where
-  is_path : p.IsPath
+  is_path : p.support.tail.Nodup
   visit_all (v : V) : v ∈ p.support
 
 /--
 Prove that a tournament is strongly connected if and only if it has a directed Hamilton cycle.
 -/
-theorem brualdi_ch13_9 {V : Type u} (T : Digraph V) (hT : IsTournament T) :
+theorem brualdi_ch13_9 {V : Type u} [Fintype V] [Nonempty V] (T : Digraph V) (hT : IsTournament T) :
     T.StronglyConnected ↔
     ∃ (u : V) (p : T.Walk u u), p.IsHamiltonianCycle := by sorry
