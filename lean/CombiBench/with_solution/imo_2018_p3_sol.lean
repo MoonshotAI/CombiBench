@@ -11,7 +11,7 @@ def IsAntiPascal (n : ℕ) (values : PascalIndex n → ℤ) : Prop :=
       values index =
         abs (
           values { i := index.i + 1, j := index.j, i_le_n := by omega, j_le_i := by linarith [index.j_le_i] } -
-          - values { i := index.i + 1, j := index.j + 1, i_le_n := by omega, j_le_i := by linarith [index.j_le_i] }
+          values { i := index.i + 1, j := index.j + 1, i_le_n := by omega, j_le_i := by linarith [index.j_le_i] }
         )
     else
       true
